@@ -10,12 +10,12 @@ RUN mvn dependency:go-offline
 
 # Copiar el código fuente y construir el WAR
 COPY src ./src
-RUN mvn clean package -DskipTests
+RUN mvn -q package
 
 # ============================================================
 # FASE 2: EJECUCIÓN (Runtime)
 # ============================================================
-FROM tomcat:11.0-jdk21-temurin-jammy
+FROM tomcat:10.1-jdk21-temurin-jammy
 
 # Eliminar aplicaciones por defecto de Tomcat
 RUN rm -rf /usr/local/tomcat/webapps/*
