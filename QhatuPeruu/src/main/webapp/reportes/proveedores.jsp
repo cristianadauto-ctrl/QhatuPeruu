@@ -1,17 +1,69 @@
-<%-- 
-    Document   : proveedores
-    Created on : 18 jul. 2026, 12:47:31
-    Author     : USER
---%>
+<%@ page import="com.mycompany.qhatuperuu.modelo.Proveedor" %>
+<%@ page import="java.util.List" %>
+<%@ include file="../includes/header.jsp" %>
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
-    </head>
-    <body>
-        <h1>Hello World!</h1>
-    </body>
-</html>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-truck"></i> Reporte de Proveedores</h2>
+    <div>
+        <button onclick="window.print()" class="btn btn-outline-primary">
+            <i class="bi bi-printer"></i> Imprimir
+        </button>
+        <a href="${pageContext.request.contextPath}/reportes" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Proveedor</th>
+                        <th>Representante</th>
+                        <th>Direcci&oacute;n</th>
+                        <th>Ciudad</th>
+                        <th>Departamento</th>
+                        <th>Tel&eacute;fono</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%
+                        List<Proveedor> lista = (List<Proveedor>) request.getAttribute("listaProveedores");
+                        int contador = 1;
+                        if (lista != null && !lista.isEmpty()) {
+                            for (Proveedor p : lista) {
+                    %>
+                    <tr>
+                        <td><%= contador++ %></td>
+                        <td><%= p.getNomProveedor() %></td>
+                        <td><%= p.getRepresentante() != null ? p.getRepresentante() : "-" %></td>
+                        <td><%= p.getDireccion() != null ? p.getDireccion() : "-" %></td>
+                        <td><%= p.getCiudad() != null ? p.getCiudad() : "-" %></td>
+                        <td><%= p.getDepartamento() != null ? p.getDepartamento() : "-" %></td>
+                        <td><%= p.getTelefono() != null ? p.getTelefono() : "-" %></td>
+                    </tr>
+                    <%
+                            }
+                        } else {
+                    %>
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No hay proveedores registrados.</td>
+                    </tr>
+                    <% } %>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="7" class="text-end">
+                            <strong>Total: <%= lista != null ? lista.size() : 0 %> proveedores</strong>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%@ include file="../includes/footer.jsp" %>
