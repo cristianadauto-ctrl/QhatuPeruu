@@ -12,18 +12,29 @@
 
     <session-config>
         <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <attribute>
+                <attribute-name>SameSite</attribute-name>
+                <attribute-value>Lax</attribute-value>
+            </attribute>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
     </session-config>
 
     <error-page>
         <error-code>404</error-code>
-        <location>/login.jsp</location>
+        <location>/WEB-INF/vistas/error.jsp</location>
     </error-page>
-    
-    <!--
-<error-page>
-    <error-code>500</error-code>
-    <location>/login.jsp</location>
-</error-page>
--->
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/vistas/error.jsp</location>
+    </error-page>
 
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
 </web-app>
